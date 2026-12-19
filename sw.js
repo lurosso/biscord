@@ -1,23 +1,26 @@
 // Biscord service worker: lets the installed app start offline. No data ever goes to a server.
-const C = 'biscord-202612192314'
+const C = 'biscord-202612192322'
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png', './icon-180.png'])))
   self.skipWaiting()
 })
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
+// Network first (always the newest version, revalidated), cache only when offline.
 self.addEventListener('fetch', e => {
   const r = e.request
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return
+  const u = new URL(r.url)
+  if (r.method !== 'GET' || u.origin !== location.origin) return
+  const key = u.origin + u.pathname // ignore ?queries: one cached copy per file
   e.respondWith(
-    fetch(r)
+    fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then(res => {
         if (res.ok) {
           const copy = res.clone()
-          caches.open(C).then(c => c.put(r, copy))
+          caches.open(C).then(c => c.put(key, copy))
         }
         return res
       })
-      .catch(() => caches.match(r).then(m => m || caches.match('./')))
+      .catch(() => caches.match(key).then(m => m || caches.match('./')))
   )
 })
 self.addEventListener('notificationclick', e => {

@@ -1,5 +1,5 @@
 // Biscord service worker: lets the installed app start offline. No data ever goes to a server.
-const C = 'biscord-202612192322'
+const C = 'biscord-202612192325'
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png', './icon-180.png'])))
   self.skipWaiting()

@@ -6,15 +6,15 @@ Chat, server, messaggi privati, chiamate vocali e video e condivisione schermo c
 
 | Dispositivo | Come |
 |---|---|
-| **Windows** | [Release](https://github.com/lurosso/biscord/releases/latest) → `Biscord.exe` |
-| **Android** | [Release](https://github.com/lurosso/biscord/releases/latest) → `Biscord.apk` (consenti l'installazione da questa fonte) |
+| **Windows** | [Biscord.exe](https://lurosso.github.io/biscord/download/Biscord.exe), leggero (2 MB), oppure [Biscord-nativo.exe](https://lurosso.github.io/biscord/download/Biscord-nativo.exe), scritto tutto in Rust (18 MB) |
+| **Android** | [Biscord.apk](https://lurosso.github.io/biscord/download/Biscord.apk) (consenti l'installazione da questa fonte) |
 | **iPhone / iPad** | apri **https://lurosso.github.io/biscord/** in Safari → Condividi → **Aggiungi alla schermata Home** |
 
 Dopo la prima installazione Biscord si aggiorna da solo: le versioni nuove sono firmate e verificate su ogni dispositivo.
 
 ## Questo repository
 
-- ramo `gh-pages`: l'app installabile (iPhone, browser) e la fonte degli aggiornamenti automatici;
-- [Release](https://github.com/lurosso/biscord/releases): exe per Windows e APK per Android.
+- ramo `gh-pages`: l'app installabile (iPhone, browser), gli aggiornamenti automatici e i programmi da scaricare, nella cartella `download/`;
+- [Release](https://github.com/lurosso/biscord/releases): solo versioni vecchie, fino al 20 dicembre 2026.
 
 Il codice sorgente è in un repository privato.

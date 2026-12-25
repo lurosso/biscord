@@ -1,0 +1,50 @@
+# Puts the programs of download/ in a Release every time they change. The app is published from a
+# private repository, which only pushes files here.
+name: Release
+
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['download/**', '.github/workflows/release.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Release con i programmi di questa versione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(jq -r .v version.json)
+          [[ $v =~ ^[0-9]{12}$ ]] || { echo "versione non valida"; exit 1; }
+          programs=(download/Biscord*)
+
+          # the programs of one version are published in two pushes: the second completes the same Release
+          if gh release view "v$v" > /dev/null 2>&1; then
+            gh release upload "v$v" "${programs[@]}" --clobber
+            exit 0
+          fi
+
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          | Dispositivo | File |
+          |---|---|
+          | Windows | `Biscord.exe`, il programma completo |
+          | Windows, versione nativa | `Biscord-nativo.exe`, scritto tutto in Rust: usa meno memoria, ma non ha ancora tutte le funzioni |
+          | Android | `Biscord.apk` |
+          | Linux | il file `.AppImage`: serve Google Chrome o Chromium |
+          | iPhone e iPad | nessun file: apri https://lurosso.github.io/biscord/ in Safari → Condividi → Aggiungi alla schermata Home |
+          | Server relay, facoltativo | `Biscord-relay.exe` per Windows, `Biscord-relay` per Linux |
+
+          Se Windows avvisa: Ulteriori informazioni → Esegui comunque. Dopo la prima installazione Biscord si aggiorna da solo.
+          NOTES
+          gh release create "v$v" "${programs[@]}" --latest --notes-file "$RUNNER_TEMP/notes.md" \
+            --title "Biscord ${v:6:2}/${v:4:2}/${v:0:4} ${v:8:2}:${v:10:2}"

@@ -18,6 +18,6 @@ Dopo la prima installazione Biscord si aggiorna da solo: le versioni nuove sono 
 ## Questo repository
 
 - ramo `gh-pages`: l'app installabile (iPhone, browser), gli aggiornamenti automatici e i programmi da scaricare, nella cartella `download/`;
-- [Release](https://github.com/lurosso/biscord/releases): solo versioni vecchie, fino al 20 dicembre 2026.
+- [Release](https://github.com/lurosso/biscord/releases): gli stessi programmi della cartella `download/`, una Release per ogni versione.
 
 Il codice sorgente è in un repository privato.

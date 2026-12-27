@@ -5,7 +5,7 @@ name: Release
 on:
   push:
     branches: [gh-pages]
-    paths: ['download/**', '.github/workflows/release.yml']
+    paths: ['download/Biscord*', '.github/workflows/release.yml'] # not the licences, that come with the page
 
 permissions:
   contents: write
